@@ -1,0 +1,27 @@
+CREATE DATABASE IF NOT EXISTS folio_atelier CHARACTER SET utf8mb4;
+USE folio_atelier;
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(80) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  last_login DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE biodata (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  title VARCHAR(80) NOT NULL,
+  full_name VARCHAR(80) NOT NULL,
+  dob DATE NOT NULL,
+  gender VARCHAR(10) NOT NULL,
+  phone VARCHAR(15) NOT NULL,
+  email VARCHAR(120) NOT NULL,
+  address TEXT, objective TEXT,
+  education TEXT, skills TEXT, projects TEXT,
+  achievements TEXT, hobbies TEXT, other_info TEXT,
+  photo VARCHAR(255),
+  style TEXT,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
